@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Biostatistics Lab - R Console</title>
+    <style>
+    :root {
+        --color-bg:             #151515;
+        --color-container-bg:   #1e1e1e;
+        --color-code-bg:        #151515;
+        --color-text:           #E8E3E3;
+        --color-border:         #424242;
+        --color-green:          #8C977D;
+        --color-green-dark:     #6d7a62;
+        --color-blue:           #8DA3B9;
+        --color-red:            #B66467;
+        --color-yellow:         #D9BC8C;
+        --color-magenta:        #A988B0;
+        --color-cyan:           #8AA6A2;
+        --color-bright-black:   #424242;
+        --color-main-accent:    #8C977D;
+        --color-button-hover:   #6d7a62;
+        --color-secondary-blue: #8DA3B9;
+    }
+
+    /* GENERAL STYLES */
+    body { font-family: 'JetBrains Mono', monospace; background-color: var(--color-bg); color: var(--color-text); margin: 0; padding: 20px; }
+    .container { max-width: 1200px; margin: 0 auto; background: var(--color-container-bg); padding: 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4); border: 1px solid var(--color-border); }
+    header { background-color: var(--color-container-bg); color: var(--color-text); padding: 15px; border-radius: 10px 10px 0 0; margin: -30px 0 -1px 0; text-align: center; border-bottom: 2px solid var(--color-blue); }
+    h1 { margin: 0; font-size: 1.8em; color: var(--color-blue); }
+    h2 { color: var(--color-secondary-blue); margin-top: 20px; padding-bottom: 10px; border-bottom: 1px solid var(--color-border); }
+
+    /* LAYOUT */
+    #coding-environment { margin-top: 30px; }
+    #coding-environment h3 { color: var(--color-cyan); border-bottom: 1px solid var(--color-border); padding-bottom: 10px; margin-top: 0; margin-bottom: 15px; }
+
+    .canvas-group { display: flex; gap: 20px; flex-wrap: wrap; }
+    .canvas-group > div { flex: 1 1 300px; min-width: 0; }
+
+    /* INPUT/OUTPUT ELEMENTS */
+    textarea { width: 100%; box-sizing: border-box; border: 1px solid var(--color-border); padding: 10px; font-family: 'JetBrains Mono', monospace; font-size: 10pt; background-color: var(--color-code-bg); color: var(--color-text); resize: none; }
+
+    .terminal-output {
+        background-color: var(--color-code-bg);
+        color: var(--color-text);
+        padding: 20px;
+        border-radius: 5px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 10pt;
+        white-space: pre-wrap;
+        min-height: 200px;
+        overflow-y: auto;
+        border: 1px solid var(--color-border);
+    }
+
+    .submit-button-primary {
+        background-color: var(--color-main-accent);
+        color: var(--color-bg);
+        border: none;
+        padding: 10px 20px;
+        cursor: pointer;
+        border-radius: 5px;
+        transition: background-color 0.2s;
+        font-family: inherit;
+        font-weight: bold;
+    }
+
+    .submit-button-primary:hover:not(:disabled) {
+        background-color: var(--color-button-hover);
+    }
+
+    .submit-button-primary:disabled {
+        opacity: 0.5;
+        cursor: not-allowed;
+    }
+
+    /* HELP CANVAS STYLING */
+    #help-canvas {
+        background-color: var(--color-code-bg);
+        border: 1px solid var(--color-border);
+        padding: 20px;
+        border-radius: 5px;
+        margin-top: 20px;
+        display: none;
+    }
+    #help-canvas h3 {
+        color: var(--color-cyan);
+    }
+</style>
+</head>
+<body id="main-body">
+    <div class="container">
+        <header>
+            <h1>Biostatistics Lab - R Console</h1>
+        </header>
+        <main>
+            <h2 style="color: var(--color-secondary-blue);">Interactive R Code Editor & Console</h2>
+            <div id="coding-environment" class="canvas-group">
+                
+                <!-- Code Editor Area (Left/Primary) -->
+                <div class="code-writer-area">
+                    <h3>R Code Editor</h3>
+                    <textarea id="rScriptInput" rows="20" placeholder="Enter your R code here (e.g., data.frame(col1 = 1:5, col2 = letters[1:5]))"></textarea>
+                    <button id="runRCodeButton" class="submit-button-primary" style="margin-top: 10px;">Run R Code in Backend</button>
+                </div>
+
+                <!-- Output and Plot Area (Right/Secondary) -->
+                <div class="code-output-area">
+                    
+                    <!-- Console Output -->
+                    <div>
+                        <h3 style="margin-bottom: 10px;">Console Output</h3>
+                        <div id="result" class="terminal-output">
+                            <p style="color: var(--color-bright-black);">Output will appear here.</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Plot Canvas -->
+                    <div>
+                        <h3 style="margin-bottom: 10px;">Plot Canvas</h3>
+                        <div id="plot-frame" style="background:#fff; border:1px solid var(--color-border); border-radius:4px; min-height:200px; display:flex; align-items:center; justify-content:center;">
+                            <p style="color:var(--color-bright-black); margin:0;">Plot will appear here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- *** PROJECT RESOURCES *** -->
+            <div style="margin-top: 40px; padding: 20px; border-top: 1px solid var(--color-border);">
+                <h2 style="color: var(--color-cyan);">Resources & Documentation</h2>
+                <p>For deep diving into the biostatistics tools, please consult these official sites:</p>
+                <ul style="list-style-type: none; padding: 0;">
+                    <li><strong style="color: var(--color-text);">Official R Project:</strong> <a href="https://www.r-project.org/" style="color: var(--color-blue);">https://www.r-project.org/</a></li>
+                    <li><strong style="color: var(--color-text);">R Documentation:</strong> <a href="https://www.rdocumentation.org/" style="color: var(--color-blue);">https://www.rdocumentation.org/</a></li>
+                </ul>
+            </div>
+        </main>
+    </div>
+    <script src="./js/report.js"></script>
+</body>
+</html>

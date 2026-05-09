@@ -1,0 +1,15 @@
+# Use a lightweight Python image that supports the Flask version used
+FROM python:3.13-slim
+
+# Set the working directory inside the container
+WORKDIR /app
+
+# Copy the requirements and install dependencies
+COPY requirements.txt .
+RUN pip install --no-cache-dir -r requirements.txt
+
+# Copy the gateway code
+COPY app_gateway_code /app/app_gateway_code
+
+# Command to run the application (using --no-venv to avoid path issues)
+ENTRYPOINT ["python", "/app/app_gateway_code/app_gateway.py"]

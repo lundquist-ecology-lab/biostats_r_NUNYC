@@ -1,0 +1,22 @@
+# Dockerfile for the R Worker Service
+# Builds the image referenced in docker-compose.yml: bistatistics-r-student:latest
+
+# Use a standard, reliable base image
+FROM debian:bookworm-slim
+
+# 1. Install R base and development tools
+RUN apt-get update && apt-get install -y \
+    r-base \
+    libxml2-dev \
+    && rm -rf /var/lib/apt/lists/*
+
+# 2. Install required R packages
+RUN Rscript -e "install.packages(c('tidyverse', 'survival', 'lme4'), repos='https://cran.r-project.org/')"
+
+# 3. Copy the worker script
+WORKDIR /app/r_worker
+COPY r_worker/worker_script.sh .
+RUN chmod +x worker_script.sh
+
+# 4. Define the default command to run the worker loop
+CMD ["/app/r_worker/worker_script.sh"]
