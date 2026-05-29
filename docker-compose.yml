@@ -29,10 +29,11 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.r_worker
-    container_name: r_biostat_worker
     restart: always
     volumes:
       - job_queue:/app/job_queue
+    deploy:
+      replicas: 3
 
 volumes:
   job_queue:

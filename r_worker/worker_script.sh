@@ -22,7 +22,12 @@ run_worker() {
             fi
 
             if [ ! -f "$REQUEST_CODE_FILE" ]; then
-                echo "Job ${JOB_ID}: request file missing, skipping." >> ${LOG_FILE}
+                continue
+            fi
+
+            # Claim the job atomically — mkdir succeeds for only one worker
+            LOCK_DIR="${dir}/job.lock"
+            if ! mkdir "${LOCK_DIR}" 2>/dev/null; then
                 continue
             fi
 
@@ -51,5 +56,5 @@ REOF
 
 while true; do
     run_worker
-    sleep 5
+    sleep 1
 done
